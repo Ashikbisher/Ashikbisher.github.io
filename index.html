@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Invitation</title>
+    <!-- Load Tailwind CSS for utility classes -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Google Fonts for a formal Arabic script and an elegant cursive script -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Noto+Naskh+Arabic:wght@500&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        /*
+        ========================================
+        CSS STYLING SECTION
+        Defines all colors, layout, and animations
+        ========================================
+        */
+        :root {
+            /* The deep purple used for the card's transparent overlay */
+            --deep-purple: #1a0033; 
+            --gold-accent: #f7d354; /* Bright gold color for names and borders */
+            --silver-accent: #C0C0C0; /* Silver color for general text */
+            --border-shadow: rgba(247, 211, 84, 0.4); /* Gold glow */
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--silver-accent);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            
+            /* --- PAGE BACKGROUND: Russian Violet Radial Gradient --- */
+            /* Creates a dark violet/near-black velvety look for the page background. */
+            background: radial-gradient(circle at center, #4D2D78 0%, #32174D 60%, #1A0D26 100%);
+        }
+
+        /* Keyframes for the continuous Gold-to-White Text Pulse */
+        @keyframes pulse-text-glow {
+            0% {
+                text-shadow: 0 0 10px rgba(247, 211, 84, 1), /* Gold Shadow */
+                             0 0 20px rgba(247, 211, 84, 0.7);
+            }
+            50% {
+                text-shadow: 0 0 15px rgba(255, 255, 255, 1), /* White Shadow */
+                             0 0 30px rgba(255, 255, 255, 0.8);
+            }
+            100% {
+                text-shadow: 0 0 10px rgba(247, 211, 84, 1),
+                             0 0 20px rgba(247, 211, 84, 0.7);
+            }
+        }
+
+        /* Class for the permanent, animated glow on the names */
+        .name-pulsing-glow {
+            animation: pulse-text-glow 2.5s infinite ease-in-out;
+            color: var(--gold-accent) !important;
+        }
+        
+        /* Keyframes for subtle vertical floating effect on the card */
+        @keyframes float {
+            0% {
+                transform: translateY(-5px);
+            }
+            50% {
+                transform: translateY(5px);
+            }
+            100% {
+                transform: translateY(-5px);
+            }
+        }
+
+
+        .arabic-script {
+            font-family: 'Noto Naskh Arabic', serif;
+            letter-spacing: 2px;
+        }
+
+        .script-name {
+            font-family: 'Dancing Script', cursive;
+            color: var(--gold-accent); 
+            text-shadow: 0 0 5px var(--border-shadow);
+            transition: all 0.5s ease;
+        }
+        
+        .date-number {
+             color: var(--silver-accent);
+        }
+
+        /* FLOATING & TRANSPARENT CARD STYLES */
+        .card-container {
+            /* Card background uses a transparent purple gradient to match the Russian Violet theme */
+            background: linear-gradient(145deg, rgba(30, 0, 50, 0.3), rgba(15, 0, 30, 0.3));
+            
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.5),
+                        0 0 60px rgba(247, 211, 84, 0.3);
+            
+            animation: float 6s ease-in-out infinite;
+            transition: transform 0.3s ease, box-shadow 0.3s ease; 
+        }
+        
+        .card-container:hover {
+            animation: none;
+            transform: translateY(-15px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7),
+                        0 0 80px rgba(247, 211, 84, 0.5); 
+            
+            /* Reapply background on hover to prevent visual flicker */
+            background: linear-gradient(145deg, rgba(30, 0, 50, 0.3), rgba(15, 0, 30, 0.3));
+        }
+
+        /* Corner decoration elements */
+        .corner {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background-color: var(--gold-accent);
+            box-shadow: 0 0 10px var(--gold-accent);
+            z-index: 10;
+        }
+
+        .corner-top-left { top: 0; left: 0; transform: translate(-10px, -10px); clip-path: polygon(0 0, 100% 0, 100% 20%, 20% 20%, 20% 100%, 0 100%); }
+        .corner-top-right { top: 0; right: 0; transform: translate(10px, -10px); clip-path: polygon(0 0, 100% 0, 100% 100%, 80% 100%, 80% 20%, 0 20%); }
+        .corner-bottom-left { bottom: 0; left: 0; transform: translate(-10px, 10px); clip-path: polygon(0 0, 20% 0, 20% 80%, 100% 80%, 100% 100%, 0 100%); }
+        .corner-bottom-right { bottom: 0; right: 0; transform: translate(10px, 10px); clip-path: polygon(80% 0, 100% 0, 100% 100%, 0 100%, 0 80%, 80% 80%); }
+        
+        .date-number { font-size: 5rem; line-height: 1; }
+        @media (max-width: 640px) { .date-number { font-size: 4rem; } }
+
+        .venue-link {
+            color: var(--silver-accent);
+            text-decoration: none;
+            cursor: pointer;
+            display: block; 
+            transition: color 0.3s ease;
+        }
+
+        .venue-link:hover {
+            color: var(--gold-accent);
+        }
+    </style>
+</head>
+<body class="selection:bg-yellow-300 selection:text-black">
+
+    <!--
+    ========================================
+    HTML STRUCTURE SECTION
+    The main content container (the floating card)
+    ========================================
+    -->
+    <div class="card-container relative w-full max-w-sm sm:max-w-md p-8 md:p-12 text-center rounded-xl shadow-2xl overflow-hidden">
+        
+        <!-- Corner Decorations -->
+        <div class="corner corner-top-left"></div>
+        <div class="corner corner-top-right"></div>
+        <div class="corner corner-bottom-left"></div>
+        <div class="corner corner-bottom-right"></div>
+
+        <!-- Invitation Content -->
+        
+        <div class="space-y-6 z-20 relative">
+
+            <!-- Bismillah -->
+            <div class="pt-4">
+                <p class="arabic-script text-3xl mb-1 tracking-wider" style="color: var(--gold-accent); text-shadow: 0 0 5px var(--border-shadow);">
+                    بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
+                </p>
+                <p class="text-xs uppercase tracking-widest font-light">
+                    IN THE NAME OF ALLAH <br> THE MOST GRACIOUS AND THE MOST MERCIFUL
+                </p>
+            </div>
+
+            <div class="border-t border-yellow-800 w-1/3 mx-auto my-6 opacity-50"></div>
+
+            <!-- Host Family -->
+            <p class="text-sm font-medium">
+                We, Mr. Ashkar & Mrs. Ramiath<br>
+                Thadathil parambil (H) Vk kadavu<br>
+                Thrithala
+            </p>
+
+            <!-- Invitation Text -->
+            <p class="text-sm uppercase tracking-widest mt-4">
+                CORDIALLY INVITE YOU TO CELEBRATE
+            </p>
+            <p class="text-base uppercase tracking-widest font-medium mb-4">
+                THE WEDDING OF OUR DAUGHTER
+            </p>
+
+            <!-- Bride and Groom Names (with pulsing glow) -->
+            <div class="mt-4">
+                <h1 class="script-name text-5xl md:text-6xl tracking-wide" id="bride-name">
+                    Ashitha
+                </h1>
+                <p class="text-xl font-bold tracking-widest mt-4 mb-4">
+                    AND
+                </p>
+                <h1 class="script-name text-5xl md:text-6xl tracking-wide" id="groom-name">
+                    Ashik Bisher
+                </h1>
+            </div>
+
+            <!-- Groom's Parents -->
+            <p class="text-sm font-light mt-6">
+                S/o Mr. Yoosaf & Mrs. Shurfuneesa<br>
+                Thalayillath (H) Moorkanad<br>
+                Areekode
+            </p>
+
+            <div class="border-t border-yellow-800 w-1/3 mx-auto my-6 opacity-50"></div>
+
+            <!-- Date and Time -->
+            <p class="text-sm uppercase tracking-widest font-light mt-6">
+                INSHA ALLAH WILL BE ON
+            </p>
+            <p class="text-xl font-extrabold tracking-widest mt-2 mb-0">
+                DECEMBER
+            </p>
+            <p class="date-number font-extrabold" style="text-shadow: 0 0 15px rgba(192, 192, 192, 0.2);">
+                29
+            </p>
+            <p class="text-lg font-bold tracking-widest -mt-2">
+                2025
+            </p>
+            <p class="text-sm font-medium uppercase tracking-wider mt-1">
+                MONDAY
+            </p>
+
+            <div class="border-t border-yellow-800 w-1/3 mx-auto my-6 opacity-50"></div>
+
+
+            <!-- Venue (Clickable link) -->
+            <a id="venue-link" href="https://share.google/NLL4CYQ9WUJFfun2F" target="_blank" class="venue-link mt-6 pb-4">
+                <div class="flex items-center justify-center space-x-2">
+                    <!-- Location Icon (inline SVG) -->
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 fill-current" viewBox="0 0 24 24">
+                        <path d="M12 0c-4.418 0-8 3.582-8 8 0 8 8 16 8 16s8-8 8-16c0-4.418-3.582-8-8-8zm0 11c-1.657 0-3-1.343-3-3s1.343-3 3-3 3 1.343 3 3-1.343 3-3 3z"/>
+                    </svg>
+                    <p class="text-lg font-bold tracking-widest uppercase">
+                        @LUSAIL PALACE
+                    </p>
+                </div>
+                <p class="text-sm font-light mt-1">
+                    VK KADAVU
+                </p>
+            </a>
+            
+        </div>
+
+    </div>
+
+    <!--
+    ========================================
+    JAVASCRIPT SECTION
+    Handles dynamic behavior
+    ========================================
+    -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Select all elements with the script-name class (the names Ashitha and Ashik Bisher)
+            const scriptNames = document.querySelectorAll('.script-name'); 
+            const glowClass = 'name-pulsing-glow'; 
+            
+            // Apply the pulsing effect to all name elements upon page load
+            scriptNames.forEach(element => {
+                element.classList.add(glowClass);
+            });
+            
+            // This script simply ensures the aesthetic feature (the gold pulsing glow) is active 
+            // as intended, making the names a visual focal point.
+        });
+    </script>
+</body>
+</html>
+
